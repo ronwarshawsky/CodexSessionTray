@@ -1,0 +1,31 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Codex Session Tray" Manufacturer="Codex Session Tray" Version="$(var.Version)"
+           UpgradeCode="69DE3014-E97E-4DE8-A943-4C8CB43ADE06" Scope="perUser">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Codex Session Tray is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="CodexSessionTray">
+          <Component Id="Application" Guid="629FB7FA-C076-49E7-B5D6-9D2D285CCDBD">
+            <File Id="TrayExe" Source="$(var.ExePath)" Name="codex-session-tray.exe" />
+            <File Id="Readme" Source="$(var.SourceRoot)\README.md" Name="README.md" />
+            <File Id="License" Source="$(var.SourceRoot)\LICENSE" Name="LICENSE.txt" />
+            <File Id="ThirdPartyNotices" Source="$(var.SourceRoot)\THIRD_PARTY_NOTICES.txt" Name="THIRD_PARTY_NOTICES.txt" />
+            <Shortcut Id="StartShortcut" Directory="AppMenu" Name="Codex Session Tray"
+                      Target="[#TrayExe]" WorkingDirectory="INSTALLFOLDER" />
+            <RemoveFolder Id="RemoveMenu" Directory="AppMenu" On="uninstall" />
+            <RegistryValue Root="HKCU" Key="Software\CodexSessionTray\Installer" Name="InstallDir"
+                           Value="[INSTALLFOLDER]" Type="string" KeyPath="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppMenu" Name="Codex Session Tray" />
+    </StandardDirectory>
+    <Feature Id="Main" Title="Codex Session Tray">
+      <ComponentRef Id="Application" />
+    </Feature>
+  </Package>
+</Wix>
